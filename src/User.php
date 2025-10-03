@@ -38,7 +38,29 @@ class User{
         }
         return false;
     }
+
+
+    public function getUserById($userId){
+
+        $sql = "SELECT * FROM usuarios WHERE id = :id";
+        $stmt = $this -> conn->prepare($sql);
+        $stmt -> bindParam(':id', $userId);
+        $stmt -> execute();
+        return $stmt -> fetch(PDO::FETCH_ASSOC);
+    }
+
+
+    public function updateProfilePic($userId,$profilePic){
+        $sql = "UPDATE usuarios SET foto_perfil =:profilePic WHERE id = :id";
+
+        $stmt = $this -> conn->prepare($sql);
+        $stmt -> bindParam(':profilePic', $profilePic);
+        $stmt -> bindParam(':id', $userId);
+
+        return $stmt -> execute();
+
+    }
+
+
 }
-
-
 ?>
